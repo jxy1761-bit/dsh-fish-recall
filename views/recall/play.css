@@ -1,0 +1,197 @@
+#bookMotion {
+  --mint: #28bcaa;
+  --blue: #2082f7;
+  --iris: #9761f5;
+  --jade: #0ca28d;
+  --pink: #ff526f;
+  --size: 31%;
+  isolation: isolate;
+  pointer-events: none;
+}
+#bookMotion.memoPlayers {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+#bookMotion .toy {
+  position: relative;
+  display: block;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  clip-path: none;
+  transition: none;
+  box-shadow: none;
+  color: #186dce;
+  -webkit-tap-highlight-color: transparent;
+  overflow: visible;
+  pointer-events: auto;
+  border-radius: 42%;
+  line-height: 1;
+  touch-action: manipulation;
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+  --dir: 1;
+  --x: 0%;
+  --y: 0%;
+  --tone: var(--blue);
+}
+#bookMotion.memoPlayers .toy {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+#bookMotion button.toy:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -2px;
+}
+#bookMotion .nest,
+#bookMotion .raft,
+#bookMotion .sprite,
+#bookMotion .mist {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: 50% 82%;
+}
+#bookMotion .nest {
+  inset: 5% 2% -1%;
+}
+#bookMotion .sprite {
+  background: url("./mood.webp") var(--x) var(--y) / 300% 200% no-repeat;
+  clip-path: inset(2% 4% 2% 4% round 8%);
+}
+#bookMotion .raft[data-pose="happy"] {
+  --x: 50%;
+}
+#bookMotion .raft[data-pose="alert"] {
+  --x: 100%;
+}
+#bookMotion .raft:is([data-pose="wave"], [data-pose="look"], [data-pose="love"]) .sprite {
+  background-image: url("./daily.webp");
+  background-position-y: calc(var(--y) + 100%);
+}
+#bookMotion .raft[data-pose="look"] {
+  --x: 50%;
+}
+#bookMotion .raft[data-pose="love"] {
+  --x: 100%;
+}
+#bookMotion .toy:before {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 0;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, #2b225866, #44347129 60%, transparent);
+}
+#bookMotion .charm {
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: -13%;
+  top: 17%;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: linear-gradient(150deg, #fff, #f5f6ffed);
+  color: var(--tone);
+  border: 1px solid #ffffffd9;
+  box-shadow:
+    0 3px 9px #2418652e,
+    inset 0 -1px 3px #353a9e15;
+  transform-origin: 70% 85%;
+}
+#bookMotion .charm:after {
+  content: "";
+  width: 15%;
+  height: 15%;
+  border-radius: 50%;
+  background: #fff;
+  position: absolute;
+  inset: auto 0 -11% auto;
+  box-shadow: 0 2px 4px #24186529;
+}
+#bookMotion .emblem {
+  width: 75%;
+  height: 75%;
+  display: block;
+  overflow: visible;
+  transform-origin: center;
+}
+#bookMotion .leaf {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+#bookMotion[data-act="book"] .charm {
+  color: #885de9;
+}
+#bookMotion .toy[data-mood="alert"] .charm {
+  color: #f3972d;
+  background: linear-gradient(150deg, #fff, #fff1d4);
+}
+#bookMotion .mist {
+  overflow: visible;
+}
+#bookMotion .spark {
+  position: absolute;
+  opacity: 0;
+  width: 15%;
+  height: 15%;
+  left: 77%;
+  top: 35%;
+  color: #fff6ad;
+}
+#bookMotion .spark:nth-child(2) {
+  top: 61%;
+  left: 15%;
+  color: #fff;
+  width: 12%;
+  height: 12%;
+}
+#bookMotion .spark:nth-child(3) {
+  top: 48%;
+  left: 66%;
+  width: 11%;
+  height: 11%;
+  color: #9ffff4;
+}
+#bookMotion .toy:active .charm {
+  background: #fffaed;
+}
+@media (max-width: 900px) {
+  #bookMotion .charm {
+    left: -7%;
+    top: 12%;
+  }
+}
+@media (max-width: 760px) {
+  #bookMotion {
+    --size: 32%;
+  }
+  #bookMotion .charm {
+    left: 0;
+    top: 2%;
+  }
+  #bookMotion .toy:before {
+    bottom: 0;
+  }
+}
+@media (max-width: 480px) {
+  #bookMotion .toy .charm {
+    left: 1%;
+    top: -4%;
+  }
+}
+
+#bookMotion .toy:disabled {
+  cursor: default;
+}

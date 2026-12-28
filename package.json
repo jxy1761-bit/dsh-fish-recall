@@ -1,0 +1,55 @@
+{
+  "name": "dsh-fish-recall",
+  "version": "1.1.0",
+  "type": "module",
+  "description": "潮笺 · Fish Recall（DSH 移植版）：给绑定的 DSH 会话整理可溯源的长期记忆。原话、手记分开标注，关键词检索在本机运行。",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "assets",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "views"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "memory",
+    "recall",
+    "fish-recall"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jxy1761-bit/dsh-fish-recall.git"
+  },
+  "homepage": "https://github.com/jxy1761-bit/dsh-fish-recall#readme",
+  "bugs": {
+    "url": "https://github.com/jxy1761-bit/dsh-fish-recall/issues"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=3 tests/*.test.mjs"
+  }
+}

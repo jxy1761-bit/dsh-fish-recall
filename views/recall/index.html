@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>潮笺 · 记忆检索</title>
+    <link rel="stylesheet" href="./recall.css" />
+    <link rel="stylesheet" href="./marina.css" />
+    <link rel="stylesheet" href="./play.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><img alt="" src="./icon.svg" width="38" height="38" />潮笺 <small>FISH RECALL</small></h1>
+        <nav id="devices" aria-label="选择来源" hidden>
+          <button data-target="local" aria-pressed="true">本地</button>
+          <button data-target="peer" aria-pressed="false">配对端</button>
+        </nav>
+        <div class="controlGlass">
+          <button
+            id="searchView"
+            type="button"
+            aria-label="搜索功能"
+            title="搜索功能 (Ctrl+K)"
+            aria-keyshortcuts="Control+k Meta+k"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7.5" />
+              <path d="m16 16 5 5" /></svg
+            ><kbd>Ctrl K</kbd></button
+          ><button id="theme" title="切换明暗主题" aria-label="切换明暗主题">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 16a9 9 0 1 1-10-12a9 9 0 0 0 10 12Z" /></svg
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </svg></button
+          ><button id="refresh" title="重新读取面板" aria-label="刷新面板">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.1 8.1 0 1 0-1 6M20 4v6h-6" /></svg>
+          </button>
+        </div>
+      </header>
+      <div id="message" role="status">正在读取本机记忆统计…</div>
+      <section id="setup" hidden aria-label="首次配置">
+        <div class="welcome">
+          <span>尚未启用</span><strong>开启潮笺</strong>
+          <p>绑定会话后，在这里查看记忆统计与原话来源。</p>
+          <span class="toy" aria-hidden="true"></span>
+        </div>
+        <div class="steps">
+          <strong>在 AstrBot 中完成配置</strong>
+          <ol>
+            <li>用管理员账号私聊机器人，发送 /sid，复制完整会话标识。</li>
+            <li>打开「插件 → 潮笺 → 配置 → 私聊绑定」，勾选启用，粘贴会话标识并选择人格。</li>
+            <li>按需开启「保存已发送对话」和「自动引用记忆」。保存配置后，重新打开面板或点击下方按钮。</li>
+          </ol>
+          <button type="button">重新检查配置</button>
+          <p id="setupStatus" role="status"></p>
+        </div>
+      </section>
+      <div id="view" hidden>
+        <section class="overview">
+          <div class="hero">
+            <div class="memoPlayers" id="bookMotion" data-act="book" role="group" aria-label="潮笺蓝色小鱼">
+              <button
+                type="button"
+                class="toy"
+                aria-label="蓝色小鱼，点一下翻书，仅播放动画"
+                title="蓝色小鱼 · 点一下翻书"
+              >
+                <span class="nest" aria-hidden="true"
+                  ><span class="raft"><span class="sprite"></span></span
+                ></span>
+                <span class="charm" aria-hidden="true"
+                  ><svg
+                    class="emblem"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path fill="currentColor" d="M2 7q7-2 14 2 7-4 14-2v19q-7-2-14 1-7-3-14-1Z" />
+                    <path
+                      stroke="white"
+                      stroke-width="1.9"
+                      d="M16 10v14M6 11q3-.3 6 1M6 15q3-.3 6 1M20 12q3-1.4 6-1m-6 5q3-1.4 6-1"
+                    />
+                    <path
+                      class="leaf"
+                      d="M16 9q6-6 12-5v17q-6-1-12 3Z"
+                      fill="#e6dcff"
+                      stroke="#aa85ff"
+                      stroke-width=".8"
+                    />
+                    <path d="M21 22h4v7l-2-1.4-2 1.4Z" fill="#ff9663" /></svg
+                  ><i class="sleepMark"></i
+                ></span>
+                <span aria-hidden="true" class="mist"
+                  ><svg
+                    class="spark"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M16 0C18 12 20 14 32 16 20 18 18 20 16 32 14 20 12 18 0 16 12 14 14 12 16 0Z"
+                    /></svg
+                  ><svg
+                    class="spark"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M16 0C18 12 20 14 32 16 20 18 18 20 16 32 14 20 12 18 0 16 12 14 14 12 16 0Z"
+                    /></svg
+                  ><svg
+                    class="spark"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M16 0C18 12 20 14 32 16 20 18 18 20 16 32 14 20 12 18 0 16 12 14 14 12 16 0Z"
+                    /></svg
+                ></span>
+              </button>
+            </div>
+            <div class="heroText">
+              <span class="heroMeta">长期记忆 · 检索与溯源</span>
+              <div class="title">
+                <h2 id="name"></h2>
+                <span id="mode"></span>
+              </div>
+
+              <div class="times">
+                <span>向量检索 <b id="embedding"></b></span><span>最近检索 <b id="lastRun"></b></span>
+              </div>
+            </div>
+          </div>
+          <div id="calendar" hidden></div>
+          <dl id="inventory"></dl>
+          <details id="countsInfo" data-jump="来源与保护">
+            <summary id="sourceTitle">来源与保护</summary>
+            <div id="sources"></div>
+            <div id="checks"></div>
+          </details>
+        </section>
+
+        <section id="proof" tabindex="-1" data-jump="记忆溯源" hidden>
+          <div class="title">
+            <h2>
+              记忆溯源
+              <button
+                class="guide"
+                data-tip="原话说明当时说过什么。行动结果还需要独立回执，关联条数不等于完成次数。"
+                aria-label="查看溯源算法"
+                aria-expanded="false"
+              >
+                ?
+              </button>
+            </h2>
+            <span id="integrity"></span>
+          </div>
+          <div class="proofGrid">
+            <div class="coverage">
+              <strong id="percent"></strong><span id="covered"></span>
+              <div id="segments" aria-hidden="true"></div>
+              <div id="legend"></div>
+            </div>
+            <div id="work"></div>
+          </div>
+          <p class="note" id="scopeInfo"></p>
+          <details id="inspect" data-jump="记忆明细">
+            <summary>查看本机记忆与时间线</summary>
+            <form id="find">
+              <input
+                id="query"
+                type="search"
+                placeholder="主题或 #编号"
+                maxlength="64"
+                aria-label="搜索本机记忆"
+              /><button>查询</button>
+            </form>
+            <p class="note">只显示仍可用的片段。相似内容只提示关联，不能证明同一次操作。按时间倒序排列。</p>
+            <div id="matches"></div>
+            <div id="pager">
+              <button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button>
+            </div>
+          </details>
+        </section>
+        <div class="summary">
+          <section id="trends" tabindex="-1" data-jump="长期检索">
+            <div class="title">
+              <h2>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.5" cy="10.5" r="7.5" />
+                  <path d="m16 16 5 5M7 11h2l1.5-4 1 7 1.5-3h2" /></svg
+                >长期检索
+              </h2>
+              <span id="sample"></span>
+            </div>
+            <div id="bars"></div>
+            <p class="note" id="compareNote"></p>
+          </section>
+          <section id="narration" tabindex="-1" data-jump="叙事与纠错">
+            <div class="title">
+              <h2>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="5" cy="16" r="2.6" />
+                  <circle cx="12" cy="7" r="2.6" />
+                  <circle cx="19" cy="14" r="2.6" />
+                  <path d="m6.6 14 3.8-5m3.4 0 3.4 3.4" /></svg
+                >叙事与纠错
+              </h2>
+              <span id="method"></span>
+            </div>
+            <dl id="narrative"></dl>
+            <p class="note" id="narrativeNote"></p>
+          </section>
+        </div>
+
+        <section class="recent" id="recent" tabindex="-1" data-jump="最近检索">
+          <div class="title">
+            <h2>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 5v5h5M3.4 10a9 9 0 1 1 .6 6M12 7v5l3 2" /></svg
+              >最近检索
+            </h2>
+            <div id="filters" role="group" aria-label="筛选最近检索">
+              <button data-channel="all" aria-pressed="true">全部</button>
+              <button data-channel="owner" aria-pressed="false">私聊</button>
+              <button data-channel="peer" aria-pressed="false">串门</button>
+            </div>
+          </div>
+          <p class="hint" id="empty"></p>
+          <table id="records" aria-label="最近检索明细">
+            <thead>
+              <tr>
+                <th scope="col">时间 / 渠道</th>
+                <th scope="col">检索方式</th>
+                <th scope="col">候选 / 选中</th>
+                <th scope="col">行动回执</th>
+                <th scope="col">节点 / 原话</th>
+                <th scope="col">最早追溯</th>
+                <th scope="col">排除 / 纠正</th>
+                <th scope="col">耗时</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <button id="more" hidden>展开更多</button>
+          <details>
+            <summary>怎样读这些数字？</summary>
+            <p>档案按会话和人格隔离。原话与摘要分开标记，过期内容不作为当前事实。</p>
+            <p>
+              候选按来源记录计，选中按事件片段计。行动回执单列。旧计划只能说明当时的打算。待补向量期间，文字检索仍可用。
+            </p>
+            <p>
+              混合检索同时使用文字和向量。时间线按时间排列关联记录，有两个或更多节点时计入多节点叙事。「节点 /
+              原话」分别指时间线总节点数和其中能逐字追溯到原话的节点数。原话只能证明当时有人这样说过，不能证明内容属实。
+            </p>
+            <p>
+              「排除 /
+              纠正」统计本次因异议排除的候选记录和相关的异议、更正条目。不会据此删除记忆或重写回答。失败和跳过从本次启动起计数。
+            </p>
+            <p>筛选只影响最近检索。跨端只传汇总指标。检索详情仅向本机登录的面板管理员展示。</p>
+          </details>
+        </section>
+        <footer><span id="zoneName"></span>　·　页面可见时每 45 秒刷新　·　查看统计不会触发对话</footer>
+      </div>
+    </main>
+    <dialog id="navigatorBox" aria-label="快速跳转">
+      <div class="queryBar">
+        <input type="search" aria-label="搜索功能" placeholder="搜索功能" autocomplete="off" /><button
+          type="button"
+        >
+          关闭
+        </button>
+      </div>
+      <div data-nav-list></div>
+    </dialog>
+    <script src="./dsh-bridge.js"></script>
+    <script type="module" src="./marina.js"></script>
+    <script type="module" src="./play.js"></script>
+    <script type="module" src="./recall.js"></script>
+  </body>
+</html>

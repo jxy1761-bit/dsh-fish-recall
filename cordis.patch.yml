@@ -1,0 +1,52 @@
+# Native settings override these defaults after the first save.
+- insert:
+    - id: fish-recall
+      name: dsh-fish-recall
+      config:
+        binding:
+          enabled: false
+          owner_session: ""
+          persona_id: ""
+          display_name: ""
+          timezone: ""
+        memory:
+          save_turns: false
+          inject: false
+          details: false
+          automatic_limit: 4
+          tool_limit: 6
+          budget: 1450
+          cooldown: 120
+          metrics_days: 30
+        tools:
+          lookup: false
+          notes: false
+          archive: false
+          archive_cooldown: 60
+        embedding:
+          enabled: false
+          base_url: ""
+          model: ""
+          api_key_env: ""
+          api_key: ""
+          dimensions: 0
+          timeout: 5
+          batch_size: 4
+          interval: 6
+          threshold: 0.64
+        calendar:
+          enabled: false
+          birthday: ""
+          met: ""
+        tide:
+          enabled: false
+          history_days: 7
+          timeout: 3
+        peer:
+          direct: false
+          enabled: false
+          url: ""
+          token_env: ""
+          token: ""
+          share: false
+          timeout: 5
