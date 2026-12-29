@@ -2,7 +2,7 @@
 
 # 潮笺 · Fish Recall for DSH
 
-[下载 v1.1.0](https://github.com/jxy1761-bit/dsh-fish-recall/releases/tag/v1.1.0) · [最新发行版](https://github.com/jxy1761-bit/dsh-fish-recall/releases/latest) · [全部 40 项设置](docs/settings.md) · [测试范围](docs/verification.md) · [问题反馈](https://github.com/jxy1761-bit/dsh-fish-recall/issues)
+> **实验性版本 · 不提供长期维护**　DSH 移植版保留现有源码和安装包供试用，后续不承诺功能同步、兼容性适配或定期修复。长期维护仅面向 [AstrBot 版](https://github.com/jxy1761-bit/astrbot_plugin_fish_recall)。两版配置和数据不能直接互换。§n§n[下载实验版 v1.1.0](https://github.com/jxy1761-bit/dsh-fish-recall/releases/tag/v1.1.0) · [所有发行记录](https://github.com/jxy1761-bit/dsh-fish-recall/releases) · [全部 40 项设置](docs/settings.md) · [测试范围](docs/verification.md) · [问题反馈](https://github.com/jxy1761-bit/dsh-fish-recall/issues)
 
 给 DeepSeek Harness（DSH）中的一个会话建立可查原文的长期记忆。比如聊过“给望远镜取名叫云杉港”，之后既能按名字搜回这段话，也能分辨结果来自对话还是角色手记。
 
